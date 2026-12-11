@@ -67,9 +67,9 @@ function Read-Key {
     $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
     try { $key = Format-Key ([Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)) }
     finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
-    if (-not (Test-KeyShape $key)) { Warn 'That does not look like a key. It starts with sk-or-v1- . Copy it again from Dennis''s Discord message.'; continue }
+    if (-not (Test-KeyShape $key)) { Warn 'That does not look like a key. It starts with sk-or-v1- . Copy it again from the class bot''s Discord message.'; continue }
     $live = Test-KeyLive $key
-    if ($live -eq $false) { Warn 'OpenRouter says this key is not valid. Copy it again, or ask Dennis for a new one.'; continue }
+    if ($live -eq $false) { Warn 'OpenRouter says this key is not valid. Copy it again, or DM the class bot: new key'; continue }
     if ($null -eq $live) { Warn 'Could not reach OpenRouter to check the key. Saving it anyway.' }
     return $key
   }
@@ -82,7 +82,8 @@ function Set-StudentKey {
     $ans = Read-Host '   A key is already saved. Keep it? (Y/n)'
     if ($ans -notmatch '^[nN]') { $env:OPENROUTER_API_KEY = $existing; Good 'Kept your saved key.'; return }
   }
-  Say '   Dennis sent you a key in a private Discord message. Treat it like a password:'
+  Say '   No key yet? Join a team on the class Discord, then DM the class bot the word: key'
+  Say '   Treat your key like a password:'
   Say '   never post it in a channel and never paste it into the OpenCode chat.'
   $key = Read-Key
   [Environment]::SetEnvironmentVariable('OPENROUTER_API_KEY', $key, 'User')
@@ -281,6 +282,7 @@ function Invoke-ClassInstall {
   Say ''
   Write-Host 'All done.' -ForegroundColor Green
   Say 'Start OpenCode with the "OpenCode (class)" shortcut on your desktop, then type: hello'
+  Say "OpenCode works on the files in your class folder, $class. Keep your work there."
   $ans = Read-Host 'Start OpenCode now? (Y/n)'
   if ($ans -notmatch '^[nN]') { Start-Process -FilePath $launcher -WorkingDirectory $class }
 }

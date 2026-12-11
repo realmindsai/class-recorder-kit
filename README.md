@@ -4,7 +4,7 @@ Read [NOTICE.md](NOTICE.md) first. It says what the recorder records and why: it
 
 ## Windows: one-step install
 
-Have the key Dennis sent you on Discord ready. Then do **one** of these:
+Get your key first: join a team on the class Discord, then DM the class bot the word `key`. Lost it? DM the bot `new key`. Then do **one** of these:
 
 - **Paste one line.** Press the Windows key, type `PowerShell`, click **Windows PowerShell** (not "Run as administrator"), paste this and press Enter:
 
